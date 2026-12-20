@@ -6,26 +6,63 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>07</title>
 </head>
+
 <body>
     <form id="loginForm">
-    <input type="email" id="email" placeholder="Enter Email">
+        <input type="email" id="email" placeholder="Enter Email">
 
-    <br><br>
+        <br><br>
 
-    <input type="password" id="password" placeholder="Enter Password">
+        <input type="password" id="password" placeholder="Enter Password">
 
-    <br><br>
+        <br><br>
 
-    <input type="checkbox" id="remember">
-    <label>Remember Me</label>
+        <input type="checkbox" id="remember">
+        <label>Remember Me</label>
 
-    <br><br>
+        <br><br>
 
-    <button type="submit">Login</button>
-</form>
+        <button type="submit">Login</button>
+    </form>
 
-<p id="result"></p>
+    <p id="result"></p>
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function (event) {
+            event.preventDefault()
 
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            if (email === "" || password === "") {
+                alert("Please fill field")
+            }
+
+            else {
+                document.getElementById("result").textContent = "Email" + email;
+                let remember = document.getElementById("remember").checked;
+
+                if (remember) {
+
+                    localStorage.setItem("Student Email", email)
+                }
+
+                else {
+                    localStorage.removeItem("Student Email");
+                }
+            }
+
+
+
+        });
+
+        let savedEmail = localStorage.getItem("Student Email");
+
+        if (savedEmail) {
+            document.getElementById("email").value = savedEmail;
+        }
+
+    </script>
 
 </body>
+
 </html>
