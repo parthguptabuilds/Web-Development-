@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        form {
+            border: 3px solid black;
+            border-radius: 15px;
+            padding: 30px;
+            background-color: yellow;
+        }
+    </style>
+</head>
+
+<body>
+    <form id="studentform">
+        <label for="name">Name</label><br>
+        <input type="text" id="name" placeholder="name"><br><br>
+        <label for="email">Email</label><br>
+        <input type="email" id="email" placeholder="email"><br><br>
+        <label for="age">Age</label><br>
+        <input type="number" id="age" placeholder="Age"><br><br>
+        <label>course</label><br>
+        <select>
+            <option>cse</option>
+            <option>mech</option>
+            <option>ese</option>
+        </select><br><br>
+        <input type="submit">
+        <p id="result"></p>
+    </form>
+
+    <script>
+
+        document.getElementById("studentform").addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let age = document.getElementById("age").value;
+            let course = document.querySelector("select").value;
+
+            if (name == "" || email == "") {
+                alert("please filled field")
+            }
+            else {
+                document.getElementById("result").textContent = "Name: " + name + "Email: " + email + "Age" + age + "Course" + course
+                localStorage.setItem("Student email", email)
+            }
+
+
+
+        })
+    </script>
+
+</body>
+
+</html>
